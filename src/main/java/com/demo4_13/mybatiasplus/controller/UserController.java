@@ -2,6 +2,7 @@ package com.demo4_13.mybatiasplus.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.demo4_13.mybatiasplus.pojo.User;
+import com.demo4_13.mybatiasplus.pojo.UserOrderVO;
 import com.demo4_13.mybatiasplus.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -77,5 +78,10 @@ public class UserController {
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(User::getName, name);
         return userService.list(wrapper);
+    }
+
+    @GetMapping("/orders/xml/{userId}")
+    public UserOrderVO getUserWithOrdersByXml(@PathVariable Long userId) {
+        return userService.getUserWithOrdersByXml(userId);
     }
 }
