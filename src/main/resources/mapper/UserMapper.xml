@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo4_13.mybatiasplus.mapper.UserMapper">
+
+    <resultMap id="UserOrderResultMap" type="com.demo4_13.mybatiasplus.pojo.UserOrderVO">
+        <id property="userId" column="userId"/>
+        <result property="userName" column="userName"/>
+        <result property="userAge" column="userAge"/>
+        <result property="userEmail" column="userEmail"/>
+        <collection property="orders" ofType="com.demo4_13.mybatiasplus.pojo.UserOrderVO$OrderInfo">
+            <id property="orderId" column="orderId"/>
+            <result property="orderNo" column="orderNo"/>
+            <result property="productName" column="productName"/>
+            <result property="amount" column="amount"/>
+            <result property="status" column="status"/>
+            <result property="statusText" column="statusText"/>
+        </collection>
+    </resultMap>
+
+    <select id="getUserWithOrdersByXml" resultMap="UserOrderResultMap">
+        SELECT
+            u.id AS userId,
+            u.name AS userName,
+            u.age AS userAge,
+            u.email AS userEmail,
+            o.id AS orderId,
+            o.order_no AS orderNo,
+            o.product_name AS productName,
+            o.amount,
+            o.status,
+            CASE o.status
+                WHEN 0 THEN '待支付'
+                WHEN 1 THEN '已支付'
+                WHEN 2 THEN '已完成'
+                WHEN 3 THEN '已取消'
+                ELSE '未知状态'
+            END AS statusText
+        FROM user u
+        LEFT JOIN `order` o ON u.id = o.user_id
+        WHERE u.id = #{userId}
+        ORDER BY o.create_time DESC
+    </select>
+
+</mapper>

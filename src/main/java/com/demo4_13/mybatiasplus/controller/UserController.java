@@ -5,6 +5,7 @@ import com.demo4_13.mybatiasplus.pojo.User;
 import com.demo4_13.mybatiasplus.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -77,6 +78,4 @@ public class UserController {
         wrapper.eq(User::getName, name);
         return userService.list(wrapper);
     }
-
-
 }
